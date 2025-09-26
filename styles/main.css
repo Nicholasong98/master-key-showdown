@@ -1,0 +1,223 @@
+/* styles/main.css */
+
+/* --- GLOBAL RESET & CANVAS SETUP --- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden; 
+    line-height: 1.5;
+}
+
+#app {
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+}
+
+#app canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- UI CONTAINER AND LAYOUT --- */
+
+#ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10; 
+    pointer-events: none;
+}
+
+/* Phase 1 Wrapper for 3-Column Layout */
+#phase1-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Center the wrapper */
+    display: flex; 
+    gap: 20px; 
+    pointer-events: auto; /* Re-enable pointer events for the UI elements */
+}
+
+/* Base Phase Box Styles - Left/Right Columns */
+.phase-box {
+    background: rgba(0, 0, 17, 0.95); /* Dark blue/black */
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #FFD70044;
+    width: 300px; /* Fixed width for consistent layout */
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
+    max-height: 90vh; 
+    overflow-y: auto;
+}
+
+/* --- CENTER HYPE BOX STYLES --- */
+
+#hype-box {
+    background: rgba(10, 0, 5, 0.95); /* A slightly different color for the focus box */
+    padding: 25px;
+    border-radius: 12px;
+    border: 3px solid #7FFF00; /* Bright green border for attention */
+    width: 450px; /* Wider central box */
+    box-shadow: 0 0 50px rgba(127, 255, 0, 0.3);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- HISTORY CONTAINER (RIGHT) STYLES --- */
+
+#revealed-history {
+    background: rgba(0, 0, 17, 0.95); /* Keep dark color */
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #FFD70044;
+    width: 300px; /* Fixed width for consistent layout */
+    max-height: 90vh; 
+    overflow-y: auto;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
+}
+
+#revealed-history h2 {
+    color: #FFD700; /* Match title color */
+    border-bottom: 1px solid #FFC40033;
+    padding-bottom: 5px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+}
+
+#history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-item {
+    font-size: 0.9em;
+    padding: 8px 10px;
+    background: #000000;
+    border-radius: 4px;
+    border-left: 3px solid #FFD700; /* Gold border for "Selection" */
+    transition: background 1s ease-out;
+}
+
+.history-digit {
+    font-weight: bold;
+    color: #7FFF00; /* Green color for the selected ticket */
+    font-size: 1.1em;
+}
+
+.history-item.pending {
+    opacity: 0.5;
+    background: #111111;
+}
+
+.history-item.revealed {
+    opacity: 1;
+    background: #0A141A; /* Subtle dark blue */
+}
+
+
+/* --- PHASE 1 CONTROL DISPLAY ELEMENTS --- */
+
+h1 {
+    font-size: 1.8em;
+    color: #FFD700; 
+    margin-top: 0;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+h2 {
+    font-size: 1.4em;
+    color: #FFC400; 
+    margin-top: 0;
+}
+
+#remaining-count {
+    font-size: 1.5em; 
+    text-align: left;
+    margin-bottom: 15px;
+    color: #FFC400; /* Gold color for countdown */
+    font-weight: bold;
+}
+
+/* Digital display now goes in the hype box */
+#digit-display {
+    font-size: 4em; /* Larger for hype */
+    text-align: center; 
+    margin: 15px 0 25px 0;
+    color: #7FFF00; /* Green for "SELECTED" */
+    font-family: monospace;
+    font-weight: 900;
+    line-height: 1.1; 
+    min-height: 60px;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #FFD70033;
+    margin: 20px 0;
+}
+
+/* --- BUTTONS & FINALISTS (Left Box) --- */
+button {
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    background: #FFD700;
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 8px 0; 
+    transition: background 0.3s, transform 0.1s;
+    width: 100%; 
+    box-shadow: 0 4px 0 #CCAA00; 
+}
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #CCAA00;
+}
+button:hover {
+    background: #FFED4E;
+}
+button:disabled {
+    background: #444;
+    color: #aaa;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: translateY(0);
+}
+
+#finalists-list {
+    max-height: 180px;
+    overflow-y: auto;
+    border: 1px solid #333;
+    padding: 5px 10px;
+    background: #050510;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.finalist {
+    font-family: monospace;
+    font-size: 0.85em;
+    padding: 2px 0;
+    border-bottom: 1px dashed #222;
+    color: #00FF00; 
+}
+
+/* ... (Phase 2 styles, if any, remain below) ... */
