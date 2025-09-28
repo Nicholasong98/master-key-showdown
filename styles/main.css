@@ -1,11 +1,48 @@
 /* styles/main.css */
 
+/* --- CSS CUSTOM PROPERTIES (VARIABLES) --- */
+:root {
+    /* Colors */
+    --color-gold: #FFD700;
+    --color-dark-gold: #CCAA00;
+    --color-green: #7FFF00;
+    --color-dark-green: #55AA00;
+    --color-red: #FF0000;
+    --color-dark-red: #AA0000;
+    --color-background: #000;
+    --color-background-dark: #000011;
+    --color-background-overlay: rgba(0, 0, 17, 0.95);
+    --color-background-hype: rgba(10, 0, 5, 0.95);
+    --color-text-primary: #fff;
+    --color-text-secondary: #FFC400;
+    --color-border: #FFD70044;
+    --color-border-hype: #7FFF00;
+    --color-shadow: rgba(255, 215, 0, 0.15);
+    --color-shadow-hype: rgba(127, 255, 0, 0.3);
+    
+    /* Sizes */
+    --size-phase-box-width: 300px;
+    --size-hype-box-width: 450px;
+    --size-max-height: 90vh;
+    --size-border-radius: 12px;
+    --size-padding: 25px;
+    --size-gap: 20px;
+    
+    /* Shadows */
+    --shadow-phase-box: 0 0 25px var(--color-shadow);
+    --shadow-hype-box: 0 0 50px var(--color-shadow-hype);
+    
+    /* Transitions */
+    --transition-fast: 0.3s;
+    --transition-slow: 1s;
+}
+
 /* --- GLOBAL RESET & CANVAS SETUP --- */
 body {
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #000;
-    color: #fff;
+    background: var(--color-background);
+    color: var(--color-text-primary);
     overflow: hidden; 
     line-height: 1.5;
 }
@@ -16,12 +53,17 @@ body {
     left: 0;
     width: 100vw;
     height: 100vh;
+    z-index: 0; /* Below UI */
+    background: #000011;
 }
 
 #app canvas {
     display: block;
     width: 100%;
     height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
 }
 
 /* --- UI CONTAINER AND LAYOUT --- */
@@ -33,7 +75,11 @@ body {
     width: 100%;
     height: 100%;
     z-index: 10; 
-    pointer-events: none;
+    pointer-events: none; /* Allow 3D scene to receive events */
+}
+
+#ui-container * {
+    pointer-events: auto; /* Enable interactions for all children */
 }
 
 /* Phase 1 Wrapper for 3-Column Layout */
@@ -41,33 +87,35 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%); /* Center the wrapper */
+    transform: translate(-50%, -50%);
     display: flex; 
-    gap: 20px; 
-    pointer-events: auto; /* Re-enable pointer events for the UI elements */
+    gap: var(--size-gap); 
+    pointer-events: auto;
 }
 
 /* Base Phase Box Styles - Left/Right Columns */
 .phase-box {
-    background: rgba(0, 0, 17, 0.95); /* Dark blue/black */
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #FFD70044;
-    width: 300px; /* Fixed width for consistent layout */
-    box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
-    max-height: 90vh; 
+    background: var(--color-background-overlay);
+    padding: var(--size-padding);
+    border-radius: var(--size-border-radius);
+    border: 1px solid var(--color-border);
+    width: var(--size-phase-box-width);
+    box-shadow: var(--shadow-phase-box);
+    max-height: var(--size-max-height);
     overflow-y: auto;
+    position: relative;
+    height: var(--size-max-height);
 }
 
 /* --- CENTER HYPE BOX STYLES --- */
 
 #hype-box {
-    background: rgba(10, 0, 5, 0.95); /* A slightly different color for the focus box */
-    padding: 25px;
-    border-radius: 12px;
-    border: 3px solid #7FFF00; /* Bright green border for attention */
-    width: 450px; /* Wider central box */
-    box-shadow: 0 0 50px rgba(127, 255, 0, 0.3);
+    background: var(--color-background-hype);
+    padding: var(--size-padding);
+    border-radius: var(--size-border-radius);
+    border: 3px solid var(--color-border-hype);
+    width: var(--size-hype-box-width);
+    box-shadow: var(--shadow-hype-box);
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -78,19 +126,21 @@ body {
 /* --- HISTORY CONTAINER (RIGHT) STYLES --- */
 
 #revealed-history {
-    background: rgba(0, 0, 17, 0.95); /* Keep dark color */
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #FFD70044;
-    width: 300px; /* Fixed width for consistent layout */
-    max-height: 90vh; 
+    background: var(--color-background-overlay);
+    padding: var(--size-padding);
+    border-radius: var(--size-border-radius);
+    border: 1px solid var(--color-border);
+    width: var(--size-phase-box-width);
+    max-height: var(--size-max-height);
     overflow-y: auto;
-    box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
+    box-shadow: var(--shadow-phase-box);
+    position: relative;
+    height: var(--size-max-height);
 }
 
 #revealed-history h2 {
-    color: #FFD700; /* Match title color */
-    border-bottom: 1px solid #FFC40033;
+    color: var(--color-gold);
+    border-bottom: 1px solid rgba(255, 196, 0, 0.2);
     padding-bottom: 5px;
     margin-top: 0;
     margin-bottom: 10px;
@@ -106,15 +156,15 @@ body {
 .history-item {
     font-size: 0.9em;
     padding: 8px 10px;
-    background: #000000;
+    background: var(--color-background);
     border-radius: 4px;
-    border-left: 3px solid #FFD700; /* Gold border for "Selection" */
-    transition: background 1s ease-out;
+    border-left: 3px solid var(--color-gold);
+    transition: background var(--transition-slow) ease-out;
 }
 
 .history-digit {
     font-weight: bold;
-    color: #7FFF00; /* Green color for the selected ticket */
+    color: var(--color-green);
     font-size: 1.1em;
 }
 
@@ -125,15 +175,14 @@ body {
 
 .history-item.revealed {
     opacity: 1;
-    background: #0A141A; /* Subtle dark blue */
+    background: #0A141A;
 }
-
 
 /* --- PHASE 1 CONTROL DISPLAY ELEMENTS --- */
 
 h1 {
     font-size: 1.8em;
-    color: #FFD700; 
+    color: var(--color-gold);
     margin-top: 0;
     margin-bottom: 10px;
     letter-spacing: 0.5px;
@@ -141,34 +190,33 @@ h1 {
 
 h2 {
     font-size: 1.4em;
-    color: #FFC400; 
+    color: var(--color-text-secondary);
     margin-top: 0;
 }
 
 #remaining-count {
-    font-size: 1.5em; 
+    font-size: 1.5em;
     text-align: left;
     margin-bottom: 15px;
-    color: #FFC400; /* Gold color for countdown */
+    color: var(--color-text-secondary);
     font-weight: bold;
 }
 
-/* Digital display now goes in the hype box */
 #digit-display {
-    font-size: 4em; /* Larger for hype */
-    text-align: center; 
+    font-size: 4em;
+    text-align: center;
     margin: 15px 0 25px 0;
-    color: #7FFF00; /* Green for "SELECTED" */
+    color: var(--color-green);
     font-family: monospace;
     font-weight: 900;
-    line-height: 1.1; 
+    line-height: 1.1;
     min-height: 60px;
 }
 
 hr {
     border: 0;
     height: 1px;
-    background: #FFD70033;
+    background: rgba(255, 215, 0, 0.2);
     margin: 20px 0;
 }
 
@@ -177,19 +225,21 @@ button {
     padding: 12px 25px;
     font-size: 1em;
     font-weight: bold;
-    background: #FFD700;
-    color: #000;
+    background: var(--color-gold);
+    color: var(--color-background);
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    margin: 8px 0; 
-    transition: background 0.3s, transform 0.1s;
-    width: 100%; 
-    box-shadow: 0 4px 0 #CCAA00; 
+    margin: 8px 0;
+    transition: background var(--transition-fast), transform 0.1s;
+    width: 100%;
+    box-shadow: 0 4px 0 var(--color-dark-gold);
+    -webkit-box-shadow: 0 4px 0 var(--color-dark-gold);
 }
 button:active {
     transform: translateY(2px);
-    box-shadow: 0 2px 0 #CCAA00;
+    -webkit-transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--color-dark-gold);
 }
 button:hover {
     background: #FFED4E;
@@ -217,7 +267,84 @@ button:disabled {
     font-size: 0.85em;
     padding: 2px 0;
     border-bottom: 1px dashed #222;
-    color: #00FF00; 
+    color: var(--color-green);
 }
 
-/* ... (Phase 2 styles, if any, remain below) ... */
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 1200px) {
+    #phase1-wrapper {
+        flex-direction: column;
+        gap: var(--size-gap);
+        width: 90%;
+        max-width: 500px;
+    }
+    
+    .phase-box, #hype-box, #revealed-history {
+        width: 100%;
+        max-width: none;
+    }
+    
+    #hype-box {
+        order: -1; /* Move to top on mobile */
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --size-padding: 15px;
+        --size-gap: 10px;
+    }
+    
+    #phase1-wrapper {
+        width: 95%;
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 1.5em;
+    }
+    
+    h2 {
+        font-size: 1.2em;
+    }
+    
+    #digit-display {
+        font-size: 3em;
+    }
+}
+
+/* --- ERROR MESSAGE STYLES --- */
+.error-message {
+    background: var(--color-red);
+    color: var(--color-text-primary);
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+    border: 1px solid var(--color-dark-red);
+}
+
+.error-message h3 {
+    margin: 0 0 10px 0;
+    color: var(--color-text-primary);
+}
+
+.error-message button {
+    background: var(--color-text-primary);
+    color: var(--color-red);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* --- ANIMATION CLASSES --- */
+.prize-won {
+    animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}

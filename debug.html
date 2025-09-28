@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Master Key Showdown</title>
+    <style>
+        body { margin: 0; padding: 20px; background: #000; color: #fff; font-family: monospace; }
+        #debug-info { background: #111; padding: 20px; border-radius: 5px; margin: 20px 0; }
+        #test-button { padding: 10px 20px; background: #ff0000; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Debug Information</h1>
+    <div id="debug-info">
+        <h3>System Information</h3>
+        <p>User Agent: <span id="user-agent"></span></p>
+        <p>Screen Size: <span id="screen-size"></span></p>
+        <p>Window Size: <span id="window-size"></span></p>
+        <p>WebGL Support: <span id="webgl-support"></span></p>
+        <p>Canvas Support: <span id="canvas-support"></span></p>
+    </div>
+    
+    <button id="test-button" onclick="testThreeJS()">Test Three.js</button>
+    <div id="test-results"></div>
+    
+    <script>
+        // Display system info
+        document.getElementById('user-agent').textContent = navigator.userAgent;
+        document.getElementById('screen-size').textContent = `${screen.width}x${screen.height}`;
+        document.getElementById('window-size').textContent = `${window.innerWidth}x${window.innerHeight}`;
+        
+        // Check WebGL support
+        const canvas = document.createElement('canvas');
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        document.getElementById('webgl-support').textContent = gl ? 'Yes' : 'No';
+        document.getElementById('canvas-support').textContent = canvas.getContext('2d') ? 'Yes' : 'No';
+        
+        async function testThreeJS() {
+            const results = document.getElementById('test-results');
+            results.innerHTML = '<h3>Testing Three.js...</h3>';
+            
+            try {
+                const THREE = await import('three');
+                results.innerHTML += '<p>✅ Three.js loaded successfully</p>';
+                
+                // Test basic Three.js functionality
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer();
+                
+                results.innerHTML += '<p>✅ Scene, camera, and renderer created</p>';
+                
+                // Test geometry and material
+                const geometry = new THREE.BoxGeometry(1, 1, 1);
+                const material = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+                const cube = new THREE.Mesh(geometry, material);
+                scene.add(cube);
+                
+                results.innerHTML += '<p>✅ Geometry and material created</p>';
+                
+                // Test rendering
+                renderer.setSize(200, 200);
+                renderer.render(scene, camera);
+                
+                results.innerHTML += '<p>✅ Rendering test successful</p>';
+                results.innerHTML += '<p><strong>Three.js is working correctly!</strong></p>';
+                
+            } catch (error) {
+                results.innerHTML += `<p>❌ Error: ${error.message}</p>`;
+                console.error('Three.js test failed:', error);
+            }
+        }
+    </script>
+</body>
+</html>
